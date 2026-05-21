@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BT STONE</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:
+"PingFang SC",
+sans-serif;
+
+background:#0b0b0b;
+
+color:white;
+
+overflow-x:hidden;
+
+}
+
+/* 顶部 */
+
+header{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+
+padding:22px 8%;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(0,0,0,.45);
+
+backdrop-filter:blur(20px);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:30px;
+
+font-weight:700;
+
+letter-spacing:5px;
+
+color:#d4af37;
+
+}
+
+nav{
+
+display:flex;
+
+gap:40px;
+
+}
+
+nav a{
+
+color:white;
+
+text-decoration:none;
+
+font-size:15px;
+
+opacity:.75;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+opacity:1;
+
+color:#d4af37;
+
+}
+
+/* 首页 */
+
+.hero{
+
+height:100vh;
+
+position:relative;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+overflow:hidden;
+
+}
+
+.hero img{
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+opacity:.5;
+
+}
+
+.hero::after{
+
+content:"";
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+to bottom,
+rgba(0,0,0,.2),
+rgba(0,0,0,.85)
+);
+
+}
+
+.hero-content{
+
+position:relative;
+
+z-index:2;
+
+text-align:center;
+
+padding:20px;
+
+}
+
+.hero-content h1{
+
+font-size:90px;
+
+letter-spacing:8px;
+
+margin-bottom:20px;
+
+background:
+linear-gradient(
+to right,
+#ffffff,
+#d4af37
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+.hero-content p{
+
+font-size:20px;
+
+color:#ddd;
+
+margin-bottom:40px;
+
+}
+
+.hero-content a{
+
+display:inline-block;
+
+padding:16px 42px;
+
+border:
+1px solid rgba(255,255,255,.2);
+
+border-radius:50px;
+
+text-decoration:none;
+
+color:white;
+
+transition:.4s;
+
+}
+
+.hero-content a:hover{
+
+background:#d4af37;
+
+color:black;
+
+}
+
+/* 通用 */
+
+section{
+
+padding:100px 8%;
+
+}
+
+.title{
+
+font-size:48px;
+
+margin-bottom:50px;
+
+color:#d4af37;
+
+}
+
+/* 产品 */
+
+.products{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+
+gap:35px;
+
+}
+
+.card{
+
+background:#111;
+
+border-radius:25px;
+
+overflow:hidden;
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+}
+
+.card img{
+
+width:100%;
+
+height:260px;
+
+object-fit:cover;
+
+}
+
+.card-content{
+
+padding:25px;
+
+}
+
+.card-content h3{
+
+font-size:26px;
+
+margin-bottom:12px;
+
+}
+
+.card-content p{
+
+line-height:1.8;
+
+color:#aaa;
+
+}
+
+/* 大图 */
+
+.banner{
+
+height:80vh;
+
+position:relative;
+
+overflow:hidden;
+
+border-radius:30px;
+
+}
+
+.banner img{
+
+width:100%;
+height:100%;
+
+object-fit:cover;
+
+}
+
+.banner::after{
+
+content:"";
+
+position:absolute;
+
+width:100%;
+height:100%;
+
+left:0;
+top:0;
+
+background:
+linear-gradient(
+to top,
+rgba(0,0,0,.85),
+transparent
+);
+
+}
+
+.banner-text{
+
+position:absolute;
+
+left:60px;
+bottom:60px;
+
+z-index:2;
+
+}
+
+.banner-text h2{
+
+font-size:64px;
+
+margin-bottom:20px;
+
+}
+
+.banner-text p{
+
+font-size:18px;
+
+color:#ddd;
+
+}
+
+/* 工厂 */
+
+.factory{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(350px,1fr));
+
+gap:50px;
+
+align-items:center;
+
+}
+
+.factory img{
+
+width:100%;
+
+border-radius:25px;
+
+}
+
+.factory-text h2{
+
+font-size:52px;
+
+margin-bottom:20px;
+
+color:#d4af37;
+
+}
+
+.factory-text p{
+
+line-height:2;
+
+color:#bbb;
+
+}
+
+/* footer */
+
+footer{
+
+padding:50px 8%;
+
+text-align:center;
+
+border-top:
+1px solid rgba(255,255,255,.08);
+
+color:#777;
+
+}
+
+/* 手机 */
+
+@media(max-width:768px){
+
+nav{
+
+display:none;
+
+}
+
+.hero-content h1{
+
+font-size:46px;
+
+letter-spacing:3px;
+
+}
+
+.hero-content p{
+
+font-size:16px;
+
+}
+
+.title{
+
+font-size:34px;
+
+}
+
+.banner-text h2{
+
+font-size:40px;
+
+}
+
+.factory-text h2{
+
+font-size:38px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 顶部 -->
+
+<header>
+
+<div class="logo">
+BT STONE
+</div>
+
+<nav>
+
+<a href=" ">首页</a >
+<a href="#">产品</a >
+<a href="#">空间</a >
+<a href="#">工厂</a >
+<a href="#">联系</a >
+
+</nav>
+
+</header>
+
+<!-- 首页 -->
+
+<section class="hero">
+
+< img src="images/banner.jpg">
+
+<div class="hero-content">
+
+<h1>
+博通精工大理石
+</h1>
+
+<p>
+高端天然奢石 · 国际空间艺术
+</p >
+
+<a href="#">
+探索产品
+</a >
+
+</div>
+
+</section>
+
+<!-- 产品 -->
+
+<section>
+
+<h2 class="title">
+精选奢石
+</h2>
+
+<div class="products">
+
+<div class="card">
+
+< img src="images/stone1.jpg">
+
+<div class="card-content">
+
+<h3>Luxury White</h3>
+
+<p>
+高级白色天然纹理，
+适用于豪宅背景墙与岛台空间。
+</p >
+
+</div>
+
+</div>
+
+<div class="card">
+
+< img src="images/stone2.jpg">
+
+<div class="card-content">
+
+<h3>Luxury Green</h3>
+
+<p>
+深邃绿色天然奢石，
+营造国际化艺术空间氛围。
+</p >
+
+</div>
+
+</div>
+
+<div class="card">
+
+< img src="images/stone3.jpg">
+
+<div class="card-content">
+
+<h3>Black Golden</h3>
+
+<p>
+黑金纹理奢石，
+打造真正轻奢高级空间。
+</p >
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 空间 -->
+
+<section>
+
+<div class="banner">
+
+< img src="images/space.jpg">
+
+<div class="banner-text">
+
+<h2>
+空间 · 光影 · 奢石
+</h2>
+
+<p>
+将天然石材与现代建筑融合，
+打造国际级空间美学。
+</p >
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 工厂 -->
+
+<section>
+
+<div class="factory">
+
+< img src="images/factory.jpg">
+
+<div class="factory-text">
+
+<h2>
+源头工厂
+</h2>
+
+<p>
+
+博通精工大理石拥有大型板材仓储、
+现代化加工体系与全球天然石材整合能力，
+专注高端住宅、酒店与商业空间项目。
+
+</p >
+
+</div>
+
+</div>
+
+</section>
+
+<!-- 展厅 -->
+
+<section>
+
+<div class="factory">
+
+<div class="factory-text">
+
+<h2>
+品牌展厅
+</h2>
+
+<p>
+
+沉浸式石材艺术空间，
+让纹理、灯光与材质自然融合，
+展现真正高端石材美学。
+
+</p >
+
+</div>
+
+< img src="images/showroom.jpg">
+
+</div>
+
+</section>
+
+<footer>
+
+© BT STONE
+
+</footer>
+
+</body>
+
+</html>
